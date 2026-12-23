@@ -1,0 +1,20 @@
+flowchart TB
+    cli["CLI batch<br/>--input-dir"] --> text
+    api["FastAPI<br/>POST /process-invoice"] --> text
+    n8n["n8n Google Drive trigger"] --> api
+
+    text{{"Text layer readable?"}} -->|yes| extract["Extract fields: mock parser or LLM API"]
+    extract --> validate{{"Fields present and totals reconcile?"}}
+    validate -->|yes| dedupe{{"Vendor, number and total already in ledger?"}}
+
+    dedupe -->|no| approved["Approved_Expenses tab<br/>+ SQLite ledger entry"]
+    dedupe -->|yes| skipped["Duplicate skipped<br/>nothing written"]
+    validate -->|no| review["Needs_Review tab<br/>+ alert (Slack or JSONL)"]
+    text -->|no| review
+
+    classDef good fill:#e3f4e8,stroke:#2f7d4b,color:#16341f
+    classDef stop fill:#fdeeda,stroke:#b3661b,color:#4a2a0b
+    classDef skip fill:#e8ebef,stroke:#66717f,color:#262d36
+    class approved good
+    class review stop
+    class skipped skip
