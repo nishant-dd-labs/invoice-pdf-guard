@@ -83,7 +83,7 @@ class LineItem(BaseModel):
     description: Text = ""
     quantity: Number = 0.0
     unit_price: Number = 0.0
-    amount: Number = 0.0
+    line_total: Number = 0.0
 
 
 class InvoiceRecord(BaseModel):

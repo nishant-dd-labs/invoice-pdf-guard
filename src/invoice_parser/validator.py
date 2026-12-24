@@ -17,7 +17,7 @@ def validate_invoice(invoice: InvoiceRecord) -> list[str]:
     if invoice.total_amount <= 0:
         reasons.append("total_not_positive")
 
-    line_sum = sum((Decimal(str(item.amount)) for item in invoice.line_items), Decimal(0))
+    line_sum = sum((Decimal(str(item.line_total)) for item in invoice.line_items), Decimal(0))
     if not invoice.line_items:
         reasons.append("missing_line_items")
     elif abs(line_sum - invoice.subtotal) > TOLERANCE:
