@@ -4,12 +4,14 @@ import json
 from decimal import Decimal
 from pathlib import Path
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 from openpyxl import load_workbook
 
 from invoice_parser.api import create_app
 from invoice_parser.config import Settings
+from invoice_parser.extractor import OpenAICompatExtractor
 from invoice_parser.pipeline import InvoicePipeline
 from invoice_parser.schemas import ProcessingOutcome, Status
 
@@ -136,3 +138,55 @@ def test_fastapi_upload_e2e(settings):
     assert entry["invoice_number"] == "INV-2026-101"
     assert upload("notes.txt", b"plain text").status_code == 415
     assert len(sheet_rows(settings, "Approved_Expenses")) == 1
+
+
+def rate_limited_pipeline(
+    settings: Settings, monkeypatch: pytest.MonkeyPatch, responses: list[httpx.Response]
+) -> tuple[InvoicePipeline, list[float]]:
+    """Pipeline whose model endpoint gives the responses in order. Also returns the waits."""
+    waits: list[float] = []
+    monkeypatch.setattr("invoice_parser.extractor.time.sleep", waits.append)
+    remaining = iter(responses)
+    client = httpx.Client(transport=httpx.MockTransport(lambda request: next(remaining)))
+    pipeline = InvoicePipeline.from_settings(settings)
+    pipeline._extractor = OpenAICompatExtractor("https://llm.test/v1", "key", "model", client)
+    return pipeline, waits
+
+
+def test_rate_limited_request_is_retried(settings, monkeypatch):
+    fields = {
+        "vendor_name": "Acme Cloud Inc",
+        "invoice_number": "INV-2026-101",
+        "invoice_date": "2026-12-01",
+        "currency": "USD",
+        "subtotal": 1000.00,
+        "tax": 80.00,
+        "total_amount": 1080.00,
+        "line_items": [
+            {"description": "Hosting", "quantity": 1, "unit_price": 1000.00, "line_total": 1000.00}
+        ],
+    }
+    answer = {"choices": [{"message": {"content": json.dumps(fields)}}]}
+    pipeline, waits = rate_limited_pipeline(
+        settings,
+        monkeypatch,
+        [httpx.Response(429, headers={"retry-after": "1"}), httpx.Response(200, json=answer)],
+    )
+
+    outcome = process_sample(pipeline, "inv_001_clean.pdf")
+
+    assert outcome.status is Status.APPROVED
+    assert outcome.invoice.total_amount == Decimal("1080.00")
+    assert waits == [1.0]
+
+
+def test_persistent_rate_limit_routed_to_needs_review(settings, monkeypatch):
+    pipeline, waits = rate_limited_pipeline(
+        settings, monkeypatch, [httpx.Response(429) for _ in range(5)]
+    )
+
+    outcome = process_sample(pipeline, "inv_001_clean.pdf")
+
+    assert outcome.status is Status.NEEDS_REVIEW
+    assert outcome.reasons == ["extraction_failed: HTTP 429"]
+    assert waits == [2.0, 4.0, 8.0, 16.0]
