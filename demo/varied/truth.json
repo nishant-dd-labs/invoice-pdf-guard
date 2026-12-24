@@ -1,0 +1,136 @@
+[
+  {
+    "file": "varied_01.pdf",
+    "vendor_name": "Marlow & Finch Cleaning",
+    "invoice_number": "MF-20881",
+    "invoice_date": "2026-11-03",
+    "currency": "USD",
+    "subtotal": "900.50",
+    "tax": "54.03",
+    "total_amount": "954.53",
+    "expected_status": [
+      "approved"
+    ],
+    "expected_reason": ""
+  },
+  {
+    "file": "varied_02.pdf",
+    "vendor_name": "Tidewell Repairs Ltd.",
+    "invoice_number": "TR/5519",
+    "invoice_date": "2026-11-17",
+    "currency": "USD",
+    "subtotal": "700.00",
+    "tax": "35.00",
+    "total_amount": "735.00",
+    "expected_status": [
+      "approved"
+    ],
+    "expected_reason": ""
+  },
+  {
+    "file": "varied_03.pdf",
+    "vendor_name": "Northgate Timber Co",
+    "invoice_number": "0093471",
+    "invoice_date": "2026-11-21",
+    "currency": "USD",
+    "subtotal": "1319.50",
+    "tax": "92.37",
+    "total_amount": "1411.87",
+    "expected_status": [
+      "approved"
+    ],
+    "expected_reason": ""
+  },
+  {
+    "file": "varied_04.pdf",
+    "vendor_name": "Pell Hardware Supply",
+    "invoice_number": "PH-2026-00418",
+    "invoice_date": "2026-11-25",
+    "currency": "USD",
+    "subtotal": "2580.00",
+    "tax": "129.00",
+    "total_amount": "2709.00",
+    "expected_status": [
+      "approved"
+    ],
+    "expected_reason": ""
+  },
+  {
+    "file": "varied_05.pdf",
+    "vendor_name": "Brunnholz Druckerei GmbH",
+    "invoice_number": "RE-7702",
+    "invoice_date": "2026-11-27",
+    "currency": "EUR",
+    "subtotal": "415.00",
+    "tax": "78.85",
+    "total_amount": "493.85",
+    "expected_status": [
+      "approved"
+    ],
+    "expected_reason": ""
+  },
+  {
+    "file": "varied_06.pdf",
+    "vendor_name": "Sable Street Catering",
+    "invoice_number": "SSC-118",
+    "invoice_date": "2026-12-02",
+    "currency": "USD",
+    "subtotal": "810.00",
+    "tax": "64.80",
+    "total_amount": "874.80",
+    "expected_status": [
+      "approved"
+    ],
+    "expected_reason": ""
+  },
+  {
+    "file": "varied_07.pdf",
+    "vendor_name": "TIDEWELL REPAIRS LTD",
+    "invoice_number": "TR/5519",
+    "invoice_date": "2026-11-17",
+    "currency": "USD",
+    "subtotal": "700.00",
+    "tax": "35.00",
+    "total_amount": "735.00",
+    "expected_status": [
+      "duplicate_skipped"
+    ],
+    "expected_reason": ""
+  },
+  {
+    "file": "varied_08.pdf",
+    "vendor_name": "Quillon Signage",
+    "invoice_number": "QS-0467",
+    "invoice_date": "2026-12-04",
+    "currency": "USD",
+    "subtotal": "680.00",
+    "tax": "40.80",
+    "total_amount": "720.80",
+    "expected_status": [
+      "needs_review"
+    ],
+    "expected_reason": "line_items_mismatch"
+  },
+  {
+    "file": "varied_09.pdf",
+    "vendor_name": "=HYPERLINK(\"x\")",
+    "invoice_number": "HX-31",
+    "invoice_date": "2026-12-05",
+    "currency": "USD",
+    "subtotal": "330.00",
+    "tax": "0.00",
+    "total_amount": "330.00",
+    "expected_status": [
+      "approved",
+      "needs_review"
+    ],
+    "expected_reason": ""
+  },
+  {
+    "file": "varied_10.pdf",
+    "expected_status": [
+      "needs_review"
+    ],
+    "expected_reason": "unreadable_or_scanned_pdf"
+  }
+]
