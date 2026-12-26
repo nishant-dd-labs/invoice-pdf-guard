@@ -73,7 +73,7 @@ Interactive documentation is served at `/docs`.
 2. Set `LLM_API_URL`, `LLM_API_KEY` and `LLM_MODEL` for any chat completions endpoint that supports JSON output. Invoice text is sent to that provider.
 3. Create a Google service account, share the spreadsheet with it as an editor, then set `GOOGLE_SHEET_ID` and `GOOGLE_SERVICE_ACCOUNT_FILE`. Missing tabs are created on startup.
 4. Set `SLACK_WEBHOOK_URL` to send alerts to a Slack channel.
-5. To watch a Drive folder, import `workflows/n8n_drive_trigger.json` into n8n, connect a Google Drive credential, and set the folder ID and API address.
+5. To watch a Drive folder, import `workflows/n8n_drive_trigger.json` into n8n, connect a Google Drive credential, and set the folder ID and API address. To use the service account from step 3, share the folder with it and set the credential type to Service Account in both Drive nodes.
 
 The API has no authentication of its own. Keep it on a private network or behind a gateway that adds it.
 
@@ -83,7 +83,9 @@ Run on 25 December 2026 with `openai/gpt-oss-120b` on Groq, a real Google Sheet 
 
 On ten more made-up invoices with other layouts, 62 of 63 fields were read correctly, all ten got the expected status, and no invoice with a wrong amount was approved. The tenth is only a picture, so it has no fields to count. The one miss was a vendor name written as a formula, `=HYPERLINK("x")`. The model left it out, and the invoice went to review.
 
-The invoices and the expected answers are in `demo/`. The n8n Drive workflow has not been run.
+The invoices and the expected answers are in `demo/`.
+
+The n8n Drive workflow was run on 26 December 2026 with n8n 3.7.5 and a service account. The five samples, dropped into a real Drive folder together, gave the same result, and the next check did not process them again. Signing in to Drive with OAuth has not been tested.
 
 ## Known limits
 
