@@ -6,7 +6,7 @@ Typing invoices into a spreadsheet is slow. Automating it carelessly is worse, b
 
 ![CLI summary and the two sheet tabs after processing the sample invoices](docs/output_preview.png)
 
-The preview shows a real run on the five PDFs in `samples/`. A few columns are left out or shortened to fit.
+The preview shows a real run on the five PDFs in `samples/`, in mock mode with the offline label reader. A few columns are left out or shortened to fit.
 
 ## Quickstart
 
@@ -76,6 +76,14 @@ Interactive documentation is served at `/docs`.
 5. To watch a Drive folder, import `workflows/n8n_drive_trigger.json` into n8n, connect a Google Drive credential, and set the folder ID and API address.
 
 The API has no authentication of its own. Keep it on a private network or behind a gateway that adds it.
+
+## Run on real services
+
+Run on 25 December 2026 with `openai/gpt-oss-120b` on Groq, a real Google Sheet and Slack. The five samples gave the same result as in mock mode: 2 approved, 1 duplicate, 2 to review.
+
+On ten more made-up invoices with other layouts, 62 of 63 fields were read correctly, all ten got the expected status, and no invoice with a wrong amount was approved. The tenth is only a picture, so it has no fields to count. The one miss was a vendor name written as a formula, `=HYPERLINK("x")`. The model left it out, and the invoice went to review.
+
+The invoices and the expected answers are in `demo/`. The n8n Drive workflow has not been run.
 
 ## Known limits
 
